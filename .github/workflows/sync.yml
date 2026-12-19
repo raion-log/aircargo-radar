@@ -1,0 +1,36 @@
+name: Sync Aircargo Radar
+
+on:
+  schedule:
+    - cron: "25 1 * * *" # daily 10:25 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch jobs and rebuild docs
+        run: python3 scripts/fetch_jobs.py
+
+      - name: Commit updated docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/jobs.json docs/index.html
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(sync): refresh aircargo radar $(date -u +'%Y-%m-%d')"
+            git push
+          fi
