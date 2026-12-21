@@ -15,7 +15,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +62,70 @@ def snippet(text: str, limit: int = 360) -> str:
     return text[:limit] + ("..." if len(text) > limit else "")
 
 
+MONTHS = {
+    name: idx
+    for idx, names in enumerate(
+        [("jan", "january"), ("feb", "february"), ("mar", "march"), ("apr", "april"),
+         ("may",), ("jun", "june"), ("jul", "july"), ("aug", "august"),
+         ("sep", "sept", "september"), ("oct", "october"), ("nov", "november"),
+         ("dec", "december")],
+        start=1,
+    )
+    for name in names
+}
+DEADLINE_HINT = re.compile(
+    r"\b(?:application deadline|deadline|closing date|closes? on|apply by|apply before"
+    r"|applications? (?:will )?close)\b|마감일?|접수\s*기한|지원\s*기한",
+    re.I,
+)
+DATE_PATTERNS = [
+    # 2026-12-31, 2026.12.31, 2026/12/31
+    (re.compile(r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})"), lambda m: (m[1], m[2], m[3])),
+    # 2026년 12월 31일
+    (re.compile(r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"), lambda m: (m[1], m[2], m[3])),
+    # December 31, 2026 / Dec 31 2026
+    (re.compile(r"([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})"),
+     lambda m: (m[3], MONTHS.get(m[1].lower()), m[2])),
+    # 31 December 2026 / 31st Dec, 2026
+    (re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})"),
+     lambda m: (m[3], MONTHS.get(m[2].lower()), m[1])),
+]
+
+
+def iso_date(value: object) -> str:
+    """'2026-12-31T23:59:00Z' or '2026-12-31' -> '2026-12-31'; anything else -> ''."""
+    match = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(value or ""))
+    if not match:
+        return ""
+    try:
+        return date(int(match[1]), int(match[2]), int(match[3])).isoformat()
+    except ValueError:
+        return ""
+
+
+def parse_date(text: str) -> str:
+    """The first real calendar date written in the text, as YYYY-MM-DD, or ''."""
+    found: list[tuple[int, str]] = []
+    for pattern, parts in DATE_PATTERNS:
+        for match in pattern.finditer(text):
+            year, month, day = parts(match)
+            try:
+                found.append((match.start(), date(int(year), int(month), int(day)).isoformat()))
+                break
+            except (TypeError, ValueError):
+                continue
+    return min(found)[1] if found else ""
+
+
+def find_deadline(text: str) -> str:
+    """A closing date written next to a deadline phrase in a posting's text, or ''."""
+    for match in DEADLINE_HINT.finditer(text or ""):
+        found = parse_date(text[match.end(): match.end() + 30])
+        if found:
+            return found
+    return ""
+
+
 def cargoone_status_job(count: int) -> dict:
     return {
         "id": "cargoone_status",
@@ -77,6 +141,8 @@ def cargoone_status_job(count: int) -> dict:
             "매일 새 공고 오픈 여부를 감시합니다."
         ),
         "url": "https://www.cargo.one/careers",
+        "deadline": "",
+        "deadline_note": "오픈 공고 없음 (워치 대기)",
     }
 
 
@@ -120,6 +186,8 @@ def fetch_cargoone() -> list[dict]:
                     "summary": snippet(body)
                     or "cargo.one 공식 공고 상세 페이지에서 자격 요건을 확인하세요.",
                     "url": item.get("jobUrl") or "https://jobs.ashbyhq.com/cargo-one",
+                    "deadline": iso_date(item.get("applicationDeadline")) or find_deadline(body),
+                    "posted": iso_date(item.get("publishedAt")),
                 }
             )
         return jobs or [cargoone_status_job(0)]
@@ -172,6 +240,8 @@ def scrape_all() -> dict:
                         "개발 경력 3~5년+ 및 현지 이주 조건."
                     ),
                     "url": "https://careers.singaporeair.com" + path,
+                    "deadline": "",
+                    "deadline_note": "상시 채용 (공고에 마감일 없음)",
                 }
             )
     except Exception as exc:  # noqa: BLE001
@@ -195,6 +265,18 @@ def scrape_all() -> dict:
                 "absolute_url", "https://job-boards.greenhouse.io/project44"
             )
             body = strip_html(item.get("content", ""))
+            deadline = iso_date(item.get("application_deadline"))
+            if "application_deadline" not in item and jid:
+                # the board list may leave the field out; the single posting carries it
+                try:
+                    detail = json.loads(
+                        fetch_text(
+                            f"https://boards-api.greenhouse.io/v1/boards/project44/jobs/{jid}"
+                        )
+                    )
+                    deadline = iso_date(detail.get("application_deadline"))
+                except Exception:  # noqa: BLE001 - the deadline is optional
+                    pass
             is_sdr = "sales development" in title.lower() or "sdr" in title.lower()
             jobs.append(
                 {
@@ -213,6 +295,8 @@ def scrape_all() -> dict:
                     "summary": snippet(body)
                     or "Greenhouse 공식 공고 상세 페이지에서 자격 요건과 보상을 확인하세요.",
                     "url": url,
+                    "deadline": deadline or find_deadline(body),
+                    "posted": iso_date(item.get("first_published") or item.get("updated_at")),
                 }
             )
     except Exception as exc:  # noqa: BLE001
@@ -244,6 +328,8 @@ def scrape_all() -> dict:
                         "KE·OZ·KJ 연동 완료 상태라 한국·동북아 시장 담당 명분 적합."
                     ),
                     "url": "https://www.cargoai.co/career/",
+                    "deadline": "",
+                    "deadline_note": "상시 채용",
                 }
             )
     except Exception as exc:  # noqa: BLE001
@@ -271,6 +357,8 @@ def scrape_all() -> dict:
                 "세관/선사/메일/PDF 통합 및 AI 문서 추출. 개발 경력 5년 이상 요건 참고."
             ),
             "url": "https://aply.global/talent/jobs/dcd10dd8-1b6a-465c-bc56-ee5865862d5e",
+            "deadline": "",
+            "deadline_note": "마감일은 공고 원문에서 확인",
         }
     )
     jobs.append(
@@ -288,6 +376,8 @@ def scrape_all() -> dict:
                 "콜드콜 SDR이 아닌 에어로링크 과장급 이상 Account Executive·PM 포지션 위주로 선별."
             ),
             "url": "https://builtin.com/company/freightos/jobs",
+            "deadline": "",
+            "deadline_note": "공고 모음 링크 (개별 마감일 없음)",
         }
     )
     jobs.append(
@@ -308,8 +398,17 @@ def scrape_all() -> dict:
                 "https://www.linkedin.com/jobs/search/?keywords=CargoAi%20OR%20Freightos%20"
                 "OR%20%22Forward%20Deployed%22%20logistics"
             ),
+            "deadline": "",
+            "deadline_note": "검색 링크 (개별 마감일 없음)",
         }
     )
+
+    for job in jobs:
+        # every posting says when it closes: a date, or why there is none
+        job.setdefault("deadline", "")
+        job.setdefault("posted", "")
+        if not job.get("deadline_note"):
+            job["deadline_note"] = "" if job["deadline"] else "공고에 마감일 없음"
 
     official_count = sum(1 for j in jobs if j["source_type"] == "공식 채용관")
     board_count = sum(1 for j in jobs if j["source_type"] == "구인구직 사이트")
@@ -396,6 +495,7 @@ def render_index(data: dict) -> str:
           <dl class="facts">
             <div class="fact"><dt>처우/시세</dt><dd>{esc(job.get("comp", ""))}</dd></div>
             <div class="fact"><dt>업사이드</dt><dd>{esc(job.get("upside", ""))}</dd></div>
+            <div class="fact"><dt>마감</dt><dd>{esc(job.get("deadline") or job.get("deadline_note") or "공고에 마감일 없음")}</dd></div>
           </dl>
           <p class="summary-text">{esc(job.get("summary", ""))}</p>
           <div class="actions">

@@ -45,8 +45,15 @@ python3 scripts/fetch_jobs.py
       "comp": "...",
       "upside": "...",
       "summary": "...",
-      "url": "https://..."
+      "url": "https://...",
+      "deadline": "2026-12-31",
+      "deadline_note": "",
+      "posted": "2026-11-01"
     }
   ]
 }
 ```
+
+- `deadline`: 공고에 적힌 지원 마감일(YYYY-MM-DD). Greenhouse `application_deadline`, Ashby `applicationDeadline`, 또는 본문의 "Application deadline / Apply by / 마감일" 옆 날짜에서 읽는다. 없으면 빈 문자열.
+- `deadline_note`: 마감일이 없을 때 그 이유(예: `상시 채용`, `공고에 마감일 없음`). 마감일이 있으면 빈 문자열.
+- `posted`: 공고 게시일(있는 소스만).
