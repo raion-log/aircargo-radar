@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-22T07:43:43+00:00",
+  "synced_at": "2026-12-23T07:32:20+00:00",
   "count": 28,
   "official_count": 25,
   "board_count": 3,
@@ -96,6 +96,21 @@
       "posted": ""
     },
     {
+      "id": "sq_62615344",
+      "company": "Singapore Airlines (AI/IT)",
+      "source": "careers.singaporeair.com",
+      "source_type": "공식 채용관",
+      "title": "Information Technology Agile Delivery Engineer",
+      "location": "Singapore (본사)",
+      "comp": "싱가포르 테크 시세 S$100k~180k+ (약 1~1.9억)",
+      "upside": "일반 항공 영업 아닌 본사 AI/IT 보상 테이블 · 상시 채용",
+      "summary": "싱가포르항공 본사 IT / AI Center of Excellence 공고. LLM Gateway, Agent Orchestration, Eval, AIOps 등 테크 직군 중심. 개발 경력 3~5년+ 및 현지 이주 조건.",
+      "url": "https://careers.singaporeair.com/sia/job/Information-Technology-Agile-Delivery-Engineer/62615344/",
+      "deadline": "",
+      "deadline_note": "상시 채용 (공고에 마감일 없음)",
+      "posted": ""
+    },
+    {
       "id": "sq_59006644",
       "company": "Singapore Airlines (AI/IT)",
       "source": "careers.singaporeair.com",
@@ -136,21 +151,6 @@
       "upside": "일반 항공 영업 아닌 본사 AI/IT 보상 테이블 · 상시 채용",
       "summary": "싱가포르항공 본사 IT / AI Center of Excellence 공고. LLM Gateway, Agent Orchestration, Eval, AIOps 등 테크 직군 중심. 개발 경력 3~5년+ 및 현지 이주 조건.",
       "url": "https://careers.singaporeair.com/sia/job/Executive-Procure-2-Pay-%28Direct-Operating-Cost-Invoice-Conversion%29-%28Contract%29/61115044/",
-      "deadline": "",
-      "deadline_note": "상시 채용 (공고에 마감일 없음)",
-      "posted": ""
-    },
-    {
-      "id": "sq_59679744",
-      "company": "Singapore Airlines (AI/IT)",
-      "source": "careers.singaporeair.com",
-      "source_type": "공식 채용관",
-      "title": "Information Technology Application Developer (AOS)",
-      "location": "Singapore (본사)",
-      "comp": "싱가포르 테크 시세 S$100k~180k+ (약 1~1.9억)",
-      "upside": "일반 항공 영업 아닌 본사 AI/IT 보상 테이블 · 상시 채용",
-      "summary": "싱가포르항공 본사 IT / AI Center of Excellence 공고. LLM Gateway, Agent Orchestration, Eval, AIOps 등 테크 직군 중심. 개발 경력 3~5년+ 및 현지 이주 조건.",
-      "url": "https://careers.singaporeair.com/sia/job/Information-Technology-Application-Developer-%28AOS%29/59679744/",
       "deadline": "",
       "deadline_note": "상시 채용 (공고에 마감일 없음)",
       "posted": ""
