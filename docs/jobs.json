@@ -1,7 +1,7 @@
 {
-  "synced_at": "2026-12-30T08:11:24+00:00",
-  "count": 28,
-  "official_count": 25,
+  "synced_at": "2026-12-31T08:13:29+00:00",
+  "count": 27,
+  "official_count": 24,
   "board_count": 3,
   "errors": [],
   "jobs": [
@@ -156,21 +156,6 @@
       "posted": ""
     },
     {
-      "id": "p44_8319316",
-      "company": "project44",
-      "source": "Greenhouse (공식 ATS)",
-      "source_type": "공식 채용관",
-      "title": "Enterprise Account Executive",
-      "location": "Chicago, IL (Hybrid) OR Remote",
-      "comp": "글로벌 물류 SaaS 시세 (공고 원문 내 지역별 확인)",
-      "upside": "글로벌 티어 · 항공사/선사 API 연동 PM·세일즈",
-      "summary": "Why project44? At project44, we believe in better. We challenge the status quo because we know a better supply chain isn’t just possible—it’s essential. Better for our customers. Better for their business. Better for the world. With our Decision Intelligence Platform, Movement, we’re redefining how global supply chains operate. By transforming fragmented log...",
-      "url": "https://job-boards.greenhouse.io/project44/jobs/8319316",
-      "deadline": "",
-      "posted": "2026-10-27",
-      "deadline_note": "공고에 마감일 없음"
-    },
-    {
       "id": "p44_8095113",
       "company": "project44",
       "source": "Greenhouse (공식 ATS)",
@@ -186,6 +171,21 @@
       "deadline_note": "공고에 마감일 없음"
     },
     {
+      "id": "p44_8319316",
+      "company": "project44",
+      "source": "Greenhouse (공식 ATS)",
+      "source_type": "공식 채용관",
+      "title": "Enterprise Account Executive",
+      "location": "Chicago, IL (Hybrid) OR Remote",
+      "comp": "글로벌 물류 SaaS 시세 (공고 원문 내 지역별 확인)",
+      "upside": "글로벌 티어 · 항공사/선사 API 연동 PM·세일즈",
+      "summary": "Why project44? At project44, we believe in better. We challenge the status quo because we know a better supply chain isn’t just possible—it’s essential. Better for our customers. Better for their business. Better for the world. With our Decision Intelligence Platform, Movement, we’re redefining how global supply chains operate. By transforming fragmented log...",
+      "url": "https://job-boards.greenhouse.io/project44/jobs/8319316",
+      "deadline": "",
+      "posted": "2026-10-27",
+      "deadline_note": "공고에 마감일 없음"
+    },
+    {
       "id": "p44_8232490",
       "company": "project44",
       "source": "Greenhouse (공식 ATS)",
@@ -198,21 +198,6 @@
       "url": "https://job-boards.greenhouse.io/project44/jobs/8232490",
       "deadline": "",
       "posted": "2026-09-28",
-      "deadline_note": "공고에 마감일 없음"
-    },
-    {
-      "id": "p44_8255555",
-      "company": "project44",
-      "source": "Greenhouse (공식 ATS)",
-      "source_type": "공식 채용관",
-      "title": "Project Manager- Carrier Onboarding",
-      "location": "Bengaluru, India",
-      "comp": "글로벌 물류 SaaS 시세 (공고 원문 내 지역별 확인)",
-      "upside": "글로벌 티어 · 항공사/선사 API 연동 PM·세일즈",
-      "summary": "Why project44? At project44, we believe in better. We challenge the status quo because we know a better supply chain isn’t just possible—it’s essential. Better for our customers. Better for their business. Better for the world. With our Decision Intelligence Platform, Movement , we’re redefining how global supply chains operate. By transforming fragmented lo...",
-      "url": "https://job-boards.greenhouse.io/project44/jobs/8255555",
-      "deadline": "",
-      "posted": "2026-11-25",
       "deadline_note": "공고에 마감일 없음"
     },
     {
